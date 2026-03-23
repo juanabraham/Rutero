@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00d4aa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Rutero - Camina por la ruta mas agradable</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <h1>Rutero</h1>
+    <p class="subtitle">Encuentra el camino mas agradable para caminar</p>
+
+    <div class="section">
+      <label>Origen</label>
+      <input type="text" id="originInput" placeholder="Detectando ubicacion... o escribe aqui" />
+      <span class="hint">Click en el campo y luego en el mapa</span>
+    </div>
+
+    <div class="section">
+      <label>Destino</label>
+      <input type="text" id="destinationInput" placeholder="Escribe destino o haz click en el mapa" />
+      <span class="hint">Click en el campo y luego en el mapa</span>
+    </div>
+
+    <button id="searchBtn" class="primary-btn" disabled>Buscar rutas agradables</button>
+
+    <div id="status" class="status"></div>
+
+    <div id="routesList"></div>
+
+    <div class="slider-section">
+      <label>Prioridad del calculo</label>
+      <div class="slider-row">
+        <span class="slider-label-left">Trafico</span>
+        <input type="range" id="weightSlider" min="0" max="100" value="50" />
+        <span class="slider-label-right">Vegetacion</span>
+      </div>
+      <div id="weightLabel" class="weight-label">Trafico 50% — Vegetacion 50%</div>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
